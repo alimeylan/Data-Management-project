@@ -622,31 +622,30 @@ navco_cy_fil    |> count(iso3, year) |> filter(n > 1)
 ```
 We can now proceed to the joining of tables: 
 ```{r}
-lost_ert <- nrow(anti_join(ert_fil, mm_cy_fil, by = join_by(iso3, year)))
-lost_mm <- nrow(anti_join(mm_cy_fil, ert_fil, by = join_by(iso3, year)))
-
 firstjoin <- inner_join(ert_fil, mm_cy_fil, by = join_by(iso3, year),
                         suffix = c("_ert", "_mm"))
-
-no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = join_by(iso3, year)))
-lost_navco <- nrow(anti_join(navco_cy_fil, firstjoin, by = join_by(iso3, year)))
 
 final_ds <- firstjoin |>
   left_join(navco_cy_fil, by = join_by(iso3, year),
             suffix = c("_ert", "_navco")) |>
   select(-country, -country_text_id, -country_id, -dem_ep,
          -dem_ep_start_year, -aut_ep, -aut_ep_start_year)
-```
 
+lost_ert <- nrow(anti_join(ert_fil, mm_cy_fil, by = join_by(iso3, year)))
+lost_mm <- nrow(anti_join(mm_cy_fil, ert_fil, by = join_by(iso3, year)))
+no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = joina_by(iso3, year)))
+lost_navco <- nrow(anti_join(navco_cy_fil, firstjoin, by = join_by(iso3, year)))
+```
+Information on observations lost during the joins: 
 |                        |                                                      |
 |------------------------|------------------------------------------------------|
-| ERT observations lost          | `{r} lost_ert`                                       |
-| MM observations lost           | `{r} lost_mm`                                        |
+| ERT observations lost  | `{r} lost_ert`                                       |
+| MM observations lost   | `{r} lost_mm`                                        |
+| NAVCO observations lost| `{r} lost_navco`                                     |
 | Rows without NAVCO data| `{r} no_navco`                                       |
-| NAVCO observations lost        | `{r} lost_navco`                                     |
 
 
-This is our final dataset with the following charactersitics: 
+This is our final dataset with the following characteristics: 
 
 |                        |                                                      |
 |------------------------|------------------------------------------------------|
