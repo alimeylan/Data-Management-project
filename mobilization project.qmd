@@ -622,12 +622,29 @@ navco_cy_fil    |> count(iso3, year) |> filter(n > 1)
 ```
 We can now proceed to the joining of tables: 
 ```{r}
-final_ds <- inner_join(ert_fil, mm_cy_fil, by = join_by(iso3, year),
-                       suffix = c("_ert", "_mm")) |>
+lost_ert <- nrow(anti_join(ert_fil, mm_cy_fil, by = join_by(iso3, year)))
+lost_mm <- nrow(anti_join(mm_cy_fil, ert_fil, by = join_by(iso3, year)))
+
+firstjoin <- inner_join(ert_fil, mm_cy_fil, by = join_by(iso3, year),
+                        suffix = c("_ert", "_mm"))
+
+no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = join_by(iso3, year)))
+lost_navco <- nrow(anti_join(navco_cy_fil, firstjoin, by = join_by(iso3, year)))
+
+final_ds <- firstjoin |>
   left_join(navco_cy_fil, by = join_by(iso3, year),
-            suffix = c("_ert", "_navco"))|>
-  select(-country, -country_text_id, -country_id, -dem_ep, -dem_ep_start_year, -aut_ep, -aut_ep_start_year)
+            suffix = c("_ert", "_navco")) |>
+  select(-country, -country_text_id, -country_id, -dem_ep,
+         -dem_ep_start_year, -aut_ep, -aut_ep_start_year)
 ```
+
+|                        |                                                      |
+|------------------------|------------------------------------------------------|
+| ERT observations lost          | `{r} lost_ert`                                       |
+| MM observations lost           | `{r} lost_mm`                                        |
+| Rows without NAVCO data| `{r} no_navco`                                       |
+| NAVCO observations lost        | `{r} lost_navco`                                     |
+
 
 This is our final dataset with the following charactersitics: 
 
@@ -639,6 +656,7 @@ This is our final dataset with the following charactersitics:
 | Earliest year          | `{r} min(final_ds$year)`                             |
 | Latest year            | `{r} max(final_ds$year)`                             |
 | Period covered         | `{r} max(final_ds$year) -min(final_ds$year) +1` years|
+
 
 It contains the following variables: `country_name`, `year`, `v2x regime`, `reg_type`, `v2x_polygarchy`, `row_regch_event`, `reg_trans`, `reg_start_year`, `dem_ep_new`, `aut_ep_new`, `iso3`, `n_protests`, `violent`, `nonviolent`.
 
