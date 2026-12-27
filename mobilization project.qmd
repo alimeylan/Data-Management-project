@@ -57,6 +57,8 @@ library(dplyr)
 library(vroom)
 library(tidyr)
 library(countrycode)
+library(readxl)
+library(readr)
 ```
 
 # First data Set : Harvard's mass mobilization
@@ -267,7 +269,13 @@ navco_df |>
 
 This dataset contains information on the number of protests and violent demonstrations per country per year.
 
-This dataset was also available to download as an excel file (.xlsx). Thus, following the same logic as for the NAVCO dataset, we used Convertio to convert it into a .csv file.
+This dataset was also available to download as an excel file (.xlsx). Thus, we first convert it into a .csv file.
+
+```{r}
+acled <- read_excel("data/acled.xlsx")
+write.csv(acled, "data/acled.csv", row.names = FALSE)
+```
+
 
 ```{r}
 #| message: false
