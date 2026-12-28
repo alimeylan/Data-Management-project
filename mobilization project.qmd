@@ -428,7 +428,7 @@ ert_df_clean <- ert_df_clean |>
 Our modified dataset has the following characteristics:
 
 ```{r}
-number_of_countries <- dplyr::n_distinct(ert_df_clean$country_id)
+number_of_countries_acled <- dplyr::n_distinct(ert_df_clean$country_id)
 minimum_yr_ert <-  min(ert_df_clean$year)
 maximum_yr_ert <-  max(ert_df_clean$year)
 ```
