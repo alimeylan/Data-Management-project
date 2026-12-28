@@ -633,7 +633,7 @@ final_ds <- firstjoin |>
 
 lost_ert <- nrow(anti_join(ert_fil, mm_cy_fil, by = join_by(iso3, year)))
 lost_mm <- nrow(anti_join(mm_cy_fil, ert_fil, by = join_by(iso3, year)))
-no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = joina_by(iso3, year)))
+no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = join_by(iso3, year)))
 lost_navco <- nrow(anti_join(navco_cy_fil, firstjoin, by = join_by(iso3, year)))
 ```
 Information on observations lost during the joins: 
@@ -643,6 +643,21 @@ Information on observations lost during the joins:
 | MM observations lost   | `{r} lost_mm`                                        |
 | NAVCO observations lost| `{r} lost_navco`                                     |
 | Rows without NAVCO data| `{r} no_navco`                                       |
+
+
+| Dataset                | Unmatched countries                                          |
+|------------------------|--------------------------------------------------------------|
+| ERT                    | `{r} length(setdiff(ert_fil$iso3, final_ds$iso3)) `          |
+| MM                     | `{r} length(setdiff(mm_cy_fil$iso3, final_ds$iso3)) `        |
+| NAVC0                  | `{r} length(setdiff(navco_cy_fil$iso3, final_ds$iso3)) `     |
+
+```{r}
+#| include: FALSE 
+all_iso <- c(ert_fil$iso3, mm_cy_fil$iso3, navco_cy_fil$iso3)
+dropped <- setdiff(all_iso, final_ds$iso3)
+countrycode(dropped, "iso3c", "country.name")
+```
+The following countries will therefore not appear in the final dataset: `{r} paste(countrycode(dropped, "iso3c", "country.name"), collapse = ", ")`
 
 
 This is our final dataset with the following characteristics: 
