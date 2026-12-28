@@ -52,6 +52,7 @@ library(here)
 
 ```{r}
 #| message: false
+#| warning: false
 library(ggplot2)
 library(dplyr)
 library(vroom)
@@ -357,7 +358,7 @@ coord_flip()
 
 Once again, data to be analysed with caution because average data per country doesn't cover the same time frame.
 
-# Fourth Dataset : Episodes of regime transformation
+# Fourth Dataset : Episodes of regime transformation (ERT)
 
 ```{r}
 #| message: false
@@ -383,7 +384,14 @@ ert_dem <- ert_df |>
 
 ## Full dataset and variable description
 
-The **ert_df** dataset identifies episodes of democratization and autocratization in V-Dem datasets. Data ranges from 1990 to 2025, including more than 680 episodes of regime transformations.The data contained in this dataset will be key to determine which countries experienced regime changes and when these changes happened. With the ultimate objective being to determine whether mass mobilization leads to political regime changes, we select a series of variables from this data set which will be useful for our analysis:
+The **ert_df** dataset identifies episodes of democratization and autocratization in V-Dem datasets. Data ranges from 1990 to 2025, including more than 680 episodes of regime transformations.The data contained in this dataset will be key to determine which countries experienced regime changes and when these changes happened. Here is a brief description of the raw file: 
+
+|                        |                           |
+|------------------------|---------------------------|
+| Number of variables    | `{r} ncol(ert_df)`  |
+| Number of observations | `{r} nrow(ert_df)`  |
+
+With the ultimate objective being to determine whether mass mobilization leads to political regime changes, we select a series of variables from this data set which will be useful for our analysis:
 
 | Variables | Description | Type |
 |----------------------|-------------------------|-------------------------|
@@ -566,6 +574,7 @@ navco_cy_fil <- navco_cy |>
 3 - The same logic applies to the country coverage. Not all data sets have observations for the same countries. Thus, we must determine which countries are in all data sets, and figure out a way to make these rows correspond through a common country code. 
 
 ```{r}
+#| warning: false
 mm_cy_fil <-mm_cy_fil |>
   mutate(iso3 = countrycode(country, "country.name", "iso3c"))
 
@@ -578,6 +587,7 @@ navco_cy_fil <- navco_cy_fil |>
 
 As Kosovo appears in all three waring messages we can manually create a code for it: 
 ```{r}
+#| warning: false
 kosovo <- c("Kosovo" = "KOS")
 
 mm_cy_fil <- mm_cy_fil |>
@@ -676,6 +686,7 @@ It contains the following variables: `country_name`, `year`, `v2x regime`, `reg_
 
 Throughout our thinking process, we created some unecessary datasets for our final analysis (although insightful for a first approach) so we delete them using the command below: 
 ```{r}
+#| warning: false
 rm(ert_auto, ert_dem, navo_fil, final_ds_l1, mm_fil, navco_fil, mm_clean)
 ```
 
