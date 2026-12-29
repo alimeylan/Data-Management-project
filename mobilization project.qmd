@@ -26,7 +26,7 @@ In this project, we would like to try to answer the following question :
 
 **Does mass mobilization lead to political regime changes, and to what extent are these results impacted by the nature of the mobilization (violent or non-violent)?**
 
-
+Our goal in this data section is to obtain a final dataset containing information on the number of protests/demonstrations, on regime transformations (political regime, changes...), and on the nature of these protests/demonstrations (violent versus non-violent), per country per year. In this way we obtain a country-year panel, with one country in one year being our unit of analysis. Our variable of analysis is the regime change in country c in a year t (autocratization versus democratization episodes).Our explanatory variable is the number of protests/demonstrations in the year(s) leading to this regime change. We will also explore whether the nature of these mass mobilisations ( violent/nnon-violent) affect the results. 
 
 Looking for datasets on this topic was interesting and we found that Harvard produced two on the subject, along with pdf files explaining their approach and variables. 
 
