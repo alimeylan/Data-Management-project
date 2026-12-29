@@ -527,7 +527,7 @@ geom_col()+
 :::
 :::::
 
-Clearly, the **Mass Mobiilization** dataset covers more countries over a larger time frame. Further, when looking into the codebook of both datasets, it appears that **Mass Mobiilization** is considerably more precise in its definition of protests: 
+Although, the **ACLED** dataset covers more countries, when looking into the codebook of both datasets, it appears that **Mass Mobiilization** is considerably more precise in its definition of protests: 
 
 - They are defined as a gathering of 50 or more people making a demand for the government.
 
@@ -647,6 +647,7 @@ no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = join_by(iso3, year)))
 lost_navco <- nrow(anti_join(navco_cy_fil, firstjoin, by = join_by(iso3, year)))
 ```
 Information on observations lost during the joins: 
+
 |                        |                                                      |
 |------------------------|------------------------------------------------------|
 | ERT observations lost  | `{r} lost_ert`                                       |
