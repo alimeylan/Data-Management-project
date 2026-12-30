@@ -26,21 +26,17 @@ In this project, we would like to try to answer the following question :
 
 **Does mass mobilization lead to political regime changes, and to what extent are these results impacted by the nature of the mobilization (violent or non-violent)?**
 
-Our goal in this data section is to obtain a final dataset containing information on the number of protests/demonstrations, on regime transformations (political regime, changes...), and on the nature of these protests/demonstrations (violent versus non-violent), per country per year. In this way we obtain a country-year panel, with one country in one year being our unit of analysis. Our variable of analysis is the regime change in country c in a year t (autocratization versus democratization episodes).Our explanatory variable is the number of protests/demonstrations in the year(s) leading to this regime change. We will also explore whether the nature of these mass mobilisations ( violent/nnon-violent) affect the results. 
+Our goal in this data section is to obtain a final dataset containing information on the number of protests/demonstrations, on regime transformations (political regime, changes...), and on the nature of these protests/demonstrations (violent versus non-violent), per country per year. In this way we obtain a country-year panel, with one country in one year being our unit of analysis. Our variable of analysis is the regime change in country c in a year t (autocratization versus democratization episodes).Our explanatory variable is the number of protests/demonstrations in the year(s) leading to this regime change. We will also explore whether the nature of these mass mobilisations ( violent/nnon-violent) affect the results.
 
-Looking for datasets on this topic was interesting and we found that Harvard produced two on the subject, along with pdf files explaining their approach and variables. 
+Looking for datasets on this topic was interesting and we found that Harvard has a something akin to a databank, rendering available two datasets on the subject, along with pdf files explaining their approach and variables.
 
-The first on is called **mass mobilization**. In this data set, they focus on mobilization against standing powers, government. That way, they also include the response opposed to these mobilizations.
-Here, mass mobilization corresponds to at least 50 persons. They used four major newspapers to base their research and they made the choice to exclude protests stemming from foreign policies or religious community. Link to this data set: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/HTTWYL
+The first on is called **mass mobilization**. It is available on the Harvard website but was directed by professors in political science from the american universities of Notre Dame and Binghamton. This study was also funded by the political instability task force which is linked to the CIA. In this data set, they focus on mobilization against standing powers, government. That way, they also include the response opposed to these mobilizations.Here, mass mobilization corresponds to at least 50 persons. They used four major newspapers to base their research and they made the choice to exclude protests stemming from foreign policies or religious community. Link to this data set: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/HTTWYL
 
-The second Harvard dataset is called **NAVCO,for violent and non violent campaigns and outcome**. This data set offers informations that differs from the mass mobilization set. It specifies more context on the campaign and an array of binary variables. It covers data starting from 1900. And they intend to focus on maximalist campaigns, looking to overthrow governments or expel foreign military,separatism, self determination. Link to this dataset: https://dataverse.harvard.edu/dataverse/navco
+The second Harvard dataset is called **NAVCO,for violent and non violent campaigns and outcome**. It comes from an article of the *Peace research journal*, trying to account for the current methods used to demand political change. This data set offers informations that differs from the mass mobilization set. It specifies more context on the campaign and an array of binary variables. It covers data starting from 1900. And they intend to focus on maximalist campaigns, looking to overthrow governments or expel foreign military,separatism, self determination. Link to this dataset: https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/ON9XND/XRA6WM&version=1.0
 
-Then, we turn to **ACLED's** (Armed Conflict Location & Event Data) data set which simply measures the number of protests and violent demonstrations per country per year. It is an independent, impartial global monitor that collects, analyses, and maps data on conflicts and protest. We use their publicly available aggregated data entitled "Number of demonstration events by country by year". Link to this data set: https://acleddata.com/aggregated/number-demonstration-events-country-year 
+Then, we turn to **ACLED's** (Armed Conflict Location & Event Data) data set which simply measures the number of protests and violent demonstrations per country per year. It is an independent, impartial global monitor that collects, analyses, and maps data on conflicts and protest. We use their publicly available aggregated data entitled "Number of demonstration events by country by year". Link to this data set: https://acleddata.com/aggregated/number-demonstration-events-country-year
 
-Finally, we have the **Episode of regime transformation** (ERT) data set. This data set identifies episodes of democratization and autocratization in V-Dem data sets. Data ranges from 1990 to 2025, including more than 680 episodes of regime transformations.The data contained in this data set will be key to determine which countries experienced regime changes and when these changes happened. Link to this data set: https://www.v-dem.net/data/ert-dataset/ 
-
-
-
+Finally, we have the **Episode of regime transformation** (ERT) data set. This data set identifies episodes of democratization and autocratization in V-Dem data sets. Data ranges from 1990 to 2025, including more than 680 episodes of regime transformations.The data contained in this data set will be key to determine which countries experienced regime changes and when these changes happened. Link to this data set: https://www.v-dem.net/data/ert-dataset/
 
 # Loading necessary things
 
@@ -71,11 +67,11 @@ This Harvard datasets describes about 15 thousands mass mobilizations from all o
 mass_mob<-vroom(here("data", "mmALL_073120_csv.csv"))
 ```
 
-Issues that have arisen : 
+Issues that have arisen :
 
-- A lot of missing data N/A 
+- A lot of missing data N/A
 
-- Start and end dates in a relatively complicated way (maybe we'll keep them that way and just add the dd/mm/yyyy version) 
+- Start and end dates in a relatively complicated way (maybe we'll keep them that way and just add the dd/mm/yyyy version)
 
 - Inconsistent counting of protesters : from numbers to 1000s, +50 etc. and a tentative category that is incomplete.
 
@@ -128,7 +124,6 @@ We can create a new dataset trying to go around all the NA cells and non ergonom
 We can start by adding a column regrouping the dates' information The goal is to get two additional columns : startdate and enddate.
 
 We can also take of the participants category because it is unusable and might not be relevant to our research.
-
 
 ```{r}
 mm_clean <- mass_mob |>
@@ -192,16 +187,10 @@ navco <- read_excel("data/NAVCO 1.3 List.xlsx")
 write.csv(navco_df, "data/navco.csv", row.names = FALSE)
 ```
 
-
 ```{r}
 #| message: false
 navco_df<- vroom(here("data", "navco.csv"))
 colnames(navco_df)
-```
-
-```{r}
-#| message: false
-navco_df<- vroom(here("data", "NAVCO-1.3-List.csv"))
 ```
 
 Let's first notice there are only two variables in this dataset that have N/A values, each where they represent less that 1%.
@@ -289,7 +278,6 @@ acled <- read_excel("data/acled.xlsx")
 write.csv(acled, "data/acled.csv", row.names = FALSE)
 ```
 
-
 ```{r}
 #| message: false
 acled_df<- vroom(here("data", "acled.csv"))
@@ -320,7 +308,7 @@ maximum <-  max(acled_df$YEAR)
 ### Type and description of variables
 
 | Variables | Type | Description |
-|-----------------|---------------------------------------|-----------------|
+|------------------|-------------------------------------|------------------|
 | COUNTRY | `{r} typeof(acled_df$COUNTRY)` | Country of observation |
 | YEAR | `{r} typeof(acled_df$YEAR)` | Year of observation |
 | EVENTS | `{r} typeof(acled_df$EVENTS)` | Number of protests and violent demonstrations per country per year. This includes: Peaceful protests, Violent demonstration, Mob violence, Excessive force against protesters, Protest with intervention. |
@@ -396,12 +384,12 @@ ert_dem <- ert_df |>
 
 ## Full dataset and variable description
 
-The **ert_df** dataset identifies episodes of democratization and autocratization in V-Dem datasets. Data ranges from 1990 to 2025, including more than 680 episodes of regime transformations.The data contained in this dataset will be key to determine which countries experienced regime changes and when these changes happened. Here is a brief description of the raw file: 
+The **ert_df** dataset identifies episodes of democratization and autocratization in V-Dem datasets. Data ranges from 1990 to 2025, including more than 680 episodes of regime transformations.The data contained in this dataset will be key to determine which countries experienced regime changes and when these changes happened. Here is a brief description of the raw file:
 
-|                        |                           |
-|------------------------|---------------------------|
-| Number of variables    | `{r} ncol(ert_df)`  |
-| Number of observations | `{r} nrow(ert_df)`  |
+|                        |                    |
+|------------------------|--------------------|
+| Number of variables    | `{r} ncol(ert_df)` |
+| Number of observations | `{r} nrow(ert_df)` |
 
 With the ultimate objective being to determine whether mass mobilization leads to political regime changes, we select a series of variables from this data set which will be useful for our analysis:
 
@@ -461,8 +449,8 @@ maximum_yr_ert <-  max(ert_df_clean$year)
 | Earliest year          | `{r} minimum_yr_ert`      |
 | Latest year            | `{r} maximum_yr_ert`      |
 
+### Graphical representation
 
-### Graphical representation 
 ```{r}
 ert_df |>
   filter(row_regch_event != 0) |>
@@ -472,23 +460,22 @@ ert_df |>
   scale_fill_grey(start = 0.3, end = 0.6, labels = c("Shift to autocracy", "Shift to democracy")) +
   labs(x = "Year", y = "Number of regime changes", fill = "Regime change")
 ```
-This bar chart shows the number of regimes changes per year across all countries in the sample. The light portion of the bars quantify the amount of changes from an autocracy to a democracy while the dark portions show the amount of changes from a democracy to an autocracy. There seems to be an increase of the amount of regime changes between th 20th and 21st centuries, especially in terms of shifts to autocracy. 
 
+This bar chart shows the number of regimes changes per year across all countries in the sample. The light portion of the bars quantify the amount of changes from an autocracy to a democracy while the dark portions show the amount of changes from a democracy to an autocracy. There seems to be an increase of the amount of regime changes between th 20th and 21st centuries, especially in terms of shifts to autocracy.
 
-# Merging all our datasets into one 
-Now that we have analysed each data sets individually, we must merge them into one clean dataset in order to facilitate our econometric analysis in the next part of the project. 
-Ideally, our final dataset contains one row per country-year with the number of protests/demonstrations in that country-year, the ERT data for that country-year (political regime, changes...), and whether the protests/demonstrations in that country/year were more violent or non-violent. 
+# Merging all our datasets into one
 
-This implies three key steps: 
+Now that we have analysed each data sets individually, we must merge them into one clean dataset in order to facilitate our econometric analysis in the next part of the project. Ideally, our final dataset contains one row per country-year with the number of protests/demonstrations in that country-year, the ERT data for that country-year (political regime, changes...), and whether the protests/demonstrations in that country/year were more violent or non-violent.
 
-1 - Deciding which datasets / variables are useful. 
+This implies three key steps:
 
-2 - Matching the datasets in terms of time frame. 
+1 - Deciding which datasets / variables are useful.
 
-3 - Matching the datasets in terms of country coverage. 
+2 - Matching the datasets in terms of time frame.
 
+3 - Matching the datasets in terms of country coverage.
 
-**1-** A conclusion we can make from the dataset analysis above is that the Mass Mobilization and ACLED datasets measure very similar things: the number of protests per country-year. Thus, a choice must be made between these two datat sets. 
+**1-** A conclusion we can make from the dataset analysis above is that the Mass Mobilization and ACLED datasets measure very similar things: the number of protests per country-year. Thus, a choice must be made between these two datat sets.
 
 ```{r}
 mass_mob_cy <- mass_mob |>
@@ -504,12 +491,12 @@ minimum_mmcy <-  min(mass_mob_cy$year)
 maximum_mmcy <-  max(mass_mob_cy$year)
 ```
 
-|                        |  ACLED                    | Mass Mobilization             |
-|------------------------|---------------------------|-------------------------------|
-| Number of observations | `{r} nrow(acled_df)`      |`{r} nrow(mass_mob_cy)`        |
-| Number of countries    | `{r} number_of_countries` |`{r} number_of_countries_mmcy` |
-| Earliest year          | `{r} minimum`             |`{r} minimum_mmcy`             |
-| Latest year            | `{r} maximum`             |`{r} maximum_mmcy`             |
+|   | ACLED | Mass Mobilization |
+|---------------------|------------------------|---------------------------|
+| Number of observations | `{r} nrow(acled_df)` | `{r} nrow(mass_mob_cy)` |
+| Number of countries | `{r} number_of_countries` | `{r} number_of_countries_mmcy` |
+| Earliest year | `{r} minimum` | `{r} minimum_mmcy` |
+| Latest year | `{r} maximum` | `{r} maximum_mmcy` |
 
 ::::: columns
 ::: {.column width="50%"}
@@ -539,23 +526,23 @@ geom_col()+
 :::
 :::::
 
-Although, the **ACLED** dataset covers more countries, when looking into the codebook of both datasets, it appears that **Mass Mobiilization** is considerably more precise in its definition of protests: 
+Although, the **ACLED** dataset covers more countries, when looking into the codebook of both datasets, it appears that **Mass Mobiilization** is considerably more precise in its definition of protests:
 
 - They are defined as a gathering of 50 or more people making a demand for the government.
 
-- They must be aimed for the state or state policy. 
+- They must be aimed for the state or state policy.
 
-- It captures only national initiatives of protesting targeted at home policies. 
+- It captures only national initiatives of protesting targeted at home policies.
 
 - It excludes protests for other motivations (eg. religious).
 
-As opposed to the **ACLED** dataset, this gives us access to very precise and targeted data which perfectly fits our analysis objectives: whether  politically-motivated protests lead to actual political changes. The period covered by **Mass Mobilization** is also signficantly larger.
+As opposed to the **ACLED** dataset, this gives us access to very precise and targeted data which perfectly fits our analysis objectives: whether politically-motivated protests lead to actual political changes. The period covered by **Mass Mobilization** is also signficantly larger.
 
-Thus, our explanatory variable will be entirely based on the **Mass Mobilization** data contained in the mass_mob_cy data set. 
+Thus, our explanatory variable will be entirely based on the **Mass Mobilization** data contained in the mass_mob_cy data set.
 
-**2-** To determine our period of analysis, we look at the dataset which starts the latest and the dataset which ends the earliest. In this way, we make sure that all our variables are available for the same period. The dataset which starts the latest is **Mass Mobilization** (mass_mob_cy) in 1990. The dataset which finishes the earliest is NAVCO dataset (navco_df) which finishes in 2019. Thus our time frame of analysis is 1990-2019. 
+**2-** To determine our period of analysis, we look at the dataset which starts the latest and the dataset which ends the earliest. In this way, we make sure that all our variables are available for the same period. The dataset which starts the latest is **Mass Mobilization** (mass_mob_cy) in 1990. The dataset which finishes the earliest is NAVCO dataset (navco_df) which finishes in 2019. Thus our time frame of analysis is 1990-2019.
 
-First, let's  create a clean version of the **NAVCO** dataset (as for **Mass Mobilization**) containing only one row per country-year which determines whether, on average, the protests in each year were mainly violent or non-violent: 
+First, let's create a clean version of the **NAVCO** dataset (as for **Mass Mobilization**) containing only one row per country-year which determines whether, on average, the protests in each year were mainly violent or non-violent:
 
 ```{r}
 navco_cy <- navco_df |>
@@ -570,9 +557,11 @@ navco_cy <- navco_df |>
   ) |>
   select(LOCATION, BYEAR, violent, nonviolent)
 ```
-In this way, if a year was mainly violent it takes 1 for `violent` and 0 for `nonviolent`, and vice-versa. In the case of a mixed year (as much violence as not), both are equal to 1. 
 
-We restrict all our datasets to this time frame: 
+In this way, if a year was mainly violent it takes 1 for `violent` and 0 for `nonviolent`, and vice-versa. In the case of a mixed year (as much violence as not), both are equal to 1.
+
+We restrict all our datasets to this time frame:
+
 ```{r}
 mm_cy_fil <- mass_mob_cy |>
   filter(year>=1990, year <=2019)
@@ -583,7 +572,7 @@ navco_cy_fil <- navco_cy |>
   filter(year >= 1990, year <= 2019)
 ```
 
-3 - The same logic applies to the country coverage. Not all data sets have observations for the same countries. Thus, we must determine which countries are in all data sets, and figure out a way to make these rows correspond through a common country code. 
+3 - The same logic applies to the country coverage. Not all data sets have observations for the same countries. Thus, we must determine which countries are in all data sets, and figure out a way to make these rows correspond through a common country code.
 
 ```{r}
 #| warning: false
@@ -597,7 +586,8 @@ navco_cy_fil <- navco_cy_fil |>
   mutate(iso3 = countrycode(country, "country.name", "iso3c"))
 ```
 
-As Kosovo appears in all three waring messages we can manually create a code for it: 
+As Kosovo appears in all three waring messages we can manually create a code for it:
+
 ```{r}
 #| warning: false
 kosovo <- c("Kosovo" = "KOS")
@@ -611,7 +601,9 @@ ert_fil <- ert_fil |>
 navco_cy_fil <- navco_cy_fil |>
   mutate(iso3 = countrycode(country, "country.name", "iso3c", custom_match = kosovo))
 ```
-Dropping NAs: 
+
+Dropping NAs:
+
 ```{r}
 mm_cy_fil <- mm_cy_fil |> filter(!is.na(iso3))
 ert_fil <- ert_fil     |> filter(!is.na(iso3))
@@ -624,25 +616,30 @@ ert_fil     |> count(iso3, year) |> filter(n > 1)
 navco_cy_fil    |> count(iso3, year) |> filter(n > 1)
 ```
 
-In the ERT database, PSE (Palestine) is creating an error message because V-DEM seperates into two territories: Palestine/Gaza and Palestine/West Bank. Thus, we drop this country which is, in any case, non-present in the other datatsets. 
+In the ERT database, PSE (Palestine) is creating an error message because V-DEM seperates into two territories: Palestine/Gaza and Palestine/West Bank. Thus, we drop this country which is, in any case, non-present in the other datatsets.
+
 ```{r}
 ert_fil <- ert_fil |> filter(iso3 != "PSE")
 ```
 
-The same applies for German data in 1990, where there is an issue because two observations appear in 1990. This is likely due the ongoing reunification process in Germany during that year. Thus, we sum the data for this year between the two territiories: 
+The same applies for German data in 1990, where there is an issue because two observations appear in 1990. This is likely due the ongoing reunification process in Germany during that year. Thus, we sum the data for this year between the two territiories:
+
 ```{r}
 mm_cy_fil <- mm_cy_fil |>
 summarise(n_protests   = sum(n_protests),
           .by = c(iso3, year))
 ```
 
-We re-run the check: 
+We re-run the check:
+
 ```{r}
 mm_cy_fil |> count(iso3, year) |> filter(n > 1)
 ert_fil     |> count(iso3, year) |> filter(n > 1)
 navco_cy_fil    |> count(iso3, year) |> filter(n > 1)
 ```
-We can now proceed to the joining of tables: 
+
+We can now proceed to the joining of tables:
+
 ```{r}
 firstjoin <- inner_join(ert_fil, mm_cy_fil, by = join_by(iso3, year),
                         suffix = c("_ert", "_mm"))
@@ -658,21 +655,21 @@ lost_mm <- nrow(anti_join(mm_cy_fil, ert_fil, by = join_by(iso3, year)))
 no_navco <- nrow(anti_join(firstjoin, navco_cy_fil, by = join_by(iso3, year)))
 lost_navco <- nrow(anti_join(navco_cy_fil, firstjoin, by = join_by(iso3, year)))
 ```
-Information on observations lost during the joins: 
 
-|                        |                                                      |
-|------------------------|------------------------------------------------------|
-| ERT observations lost  | `{r} lost_ert`                                       |
-| MM observations lost   | `{r} lost_mm`                                        |
-| NAVCO observations lost| `{r} lost_navco`                                     |
-| Rows without NAVCO data| `{r} no_navco`                                       |
+Information on observations lost during the joins:
 
+|                         |                  |
+|-------------------------|------------------|
+| ERT observations lost   | `{r} lost_ert`   |
+| MM observations lost    | `{r} lost_mm`    |
+| NAVCO observations lost | `{r} lost_navco` |
+| Rows without NAVCO data | `{r} no_navco`   |
 
-| Dataset                | Unmatched countries                                          |
-|------------------------|--------------------------------------------------------------|
-| ERT                    | `{r} length(setdiff(ert_fil$iso3, final_ds$iso3)) `          |
-| MM                     | `{r} length(setdiff(mm_cy_fil$iso3, final_ds$iso3)) `        |
-| NAVC0                  | `{r} length(setdiff(navco_cy_fil$iso3, final_ds$iso3)) `     |
+| Dataset | Unmatched countries                                     |
+|---------|---------------------------------------------------------|
+| ERT     | `{r} length(setdiff(ert_fil$iso3, final_ds$iso3))`      |
+| MM      | `{r} length(setdiff(mm_cy_fil$iso3, final_ds$iso3))`    |
+| NAVC0   | `{r} length(setdiff(navco_cy_fil$iso3, final_ds$iso3))` |
 
 ```{r}
 #| include: FALSE 
@@ -680,26 +677,25 @@ all_iso <- c(ert_fil$iso3, mm_cy_fil$iso3, navco_cy_fil$iso3)
 dropped <- setdiff(all_iso, final_ds$iso3)
 countrycode(dropped, "iso3c", "country.name")
 ```
+
 The following countries will therefore not appear in the final dataset: `{r} paste(countrycode(dropped, "iso3c", "country.name"), collapse = ", ")`
 
+This is our final dataset with the following characteristics:
 
-This is our final dataset with the following characteristics: 
-
-|                        |                                                      |
-|------------------------|------------------------------------------------------|
-| Number of variables    | `{r} ncol(final_ds)`                                 |
-| Number of observations | `{r} nrow(final_ds)`                                 |
-| Number of countries    | `{r} n_distinct(final_ds$iso3)`                      |
-| Earliest year          | `{r} min(final_ds$year)`                             |
-| Latest year            | `{r} max(final_ds$year)`                             |
-| Period covered         | `{r} max(final_ds$year) -min(final_ds$year) +1` years|
-
+|  |  |
+|-----------------------|-------------------------------------------------|
+| Number of variables | `{r} ncol(final_ds)` |
+| Number of observations | `{r} nrow(final_ds)` |
+| Number of countries | `{r} n_distinct(final_ds$iso3)` |
+| Earliest year | `{r} min(final_ds$year)` |
+| Latest year | `{r} max(final_ds$year)` |
+| Period covered | `{r} max(final_ds$year) -min(final_ds$year) +1` years |
 
 It contains the following variables: `country_name`, `year`, `v2x regime`, `reg_type`, `v2x_polygarchy`, `row_regch_event`, `reg_trans`, `reg_start_year`, `dem_ep_new`, `aut_ep_new`, `iso3`, `n_protests`, `violent`, `nonviolent`.
 
-Throughout our thinking process, we created some unecessary datasets for our final analysis (although insightful for a first approach) so we delete them using the command below: 
+Throughout our thinking process, we created some unecessary datasets for our final analysis (although insightful for a first approach) so we delete them using the command below:
+
 ```{r}
 #| warning: false
 rm(ert_auto, ert_dem, navo_fil, final_ds_l1, mm_fil, navco_fil, mm_clean)
 ```
-
